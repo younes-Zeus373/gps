@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-gps",
+      "description": "A high-tech digital dashboard with GPS mapping",
+      "imageUrl": "https://picsum.photos/seed/trackmaroc-hero/1200/800",
+      "imageHint": "gps tracking"
+    },
+    {
+      "id": "feature-car",
+      "description": "Connected car showing tracking interface",
+      "imageUrl": "https://picsum.photos/seed/trackmaroc-car/600/400",
+      "imageHint": "smart car"
+    },
+    {
+      "id": "app-interface",
+      "description": "Mobile app interface with live map",
+      "imageUrl": "https://picsum.photos/seed/trackmaroc-app/400/800",
+      "imageHint": "mobile app"
+    }
+  ]
+}
