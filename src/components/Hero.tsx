@@ -5,7 +5,7 @@ import React from 'react';
 import { useLanguage } from '@/app/context/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { MapPin, ShieldCheck, Zap } from 'lucide-react';
-import Image from 'next/image';
+import LiveMap from '@/components/LiveMap';
 
 export const Hero = () => {
   const { content } = useLanguage();
@@ -54,32 +54,8 @@ export const Hero = () => {
           </div>
 
           <div className="relative group">
-            <div className="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/10">
-               <Image 
-                src="https://picsum.photos/seed/trackmaroc-hero/1200/800" 
-                alt="TrackMaroc Dashboard"
-                fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                data-ai-hint="gps tracking"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
-              
-              {/* Floating Pulse Indicator */}
-              <div className="absolute top-1/3 left-1/4 gps-pulse w-6 h-6 bg-primary rounded-full border-2 border-white shadow-lg" />
-              <div className="absolute bottom-1/4 right-1/3 gps-pulse w-6 h-6 bg-primary rounded-full border-2 border-white shadow-lg delay-700" />
-            </div>
-
-            {/* Floating Stats Card */}
-            <div className="absolute -bottom-6 -right-6 md:right-12 bg-card/80 backdrop-blur-xl border p-6 rounded-2xl shadow-2xl hidden sm:block">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-secondary/20 rounded-xl">
-                  <MapPin className="w-6 h-6 text-secondary" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-white">Live Tracking</div>
-                  <div className="text-xs text-muted-foreground">Précision &lt; 5 mètres</div>
-                </div>
-              </div>
+            <div style={{ width: '100%', height: '500px' }}>
+              <LiveMap />
             </div>
           </div>
         </div>

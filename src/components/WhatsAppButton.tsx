@@ -10,7 +10,7 @@ export const WhatsAppButton = () => {
 
   return (
     <a
-      href="https://wa.me/212600000000"
+      href="https://wa.me/212661725971"
       target="_blank"
       rel="noopener noreferrer"
       className={`fixed bottom-8 ${isRTL ? 'left-8' : 'right-8'} z-40 group flex items-center gap-3`}

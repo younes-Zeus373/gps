@@ -7,8 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+const WHATSAPP_NUMBER = "212661725971";
+
 export const Pricing = () => {
-  const { content, isRTL } = useLanguage();
+  const { content, isRTL, language } = useLanguage();
 
   return (
     <section id="pricing" className="py-24 bg-card/20">
@@ -23,8 +25,12 @@ export const Pricing = () => {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8 items-stretch">
-          {content.pricing.plans.map((plan, idx) => (
-            <div 
+          {content.pricing.plans.map((plan, idx) => {
+            const message = language === 'fr'
+              ? `Bonjour, je suis intéressé par le plan ${plan.name}`
+              : `مرحباً، أنا مهتم بالباقة ${plan.name}`;
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            return <div
               key={idx} 
               className={cn(
                 "relative p-8 rounded-3xl border flex flex-col transition-all duration-300",
@@ -56,17 +62,19 @@ export const Pricing = () => {
                 ))}
               </ul>
 
-              <Button 
-                variant={plan.popular ? "default" : "outline"} 
-                className={cn(
-                  "w-full h-12 rounded-xl font-bold",
-                  plan.popular ? "bg-primary hover:bg-primary/90" : "border-white/10 hover:bg-white/5"
-                )}
-              >
-                {plan.cta}
-              </Button>
-            </div>
-          ))}
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="block w-full">
+                <Button
+                  variant={plan.popular ? "default" : "outline"}
+                  className={cn(
+                    "w-full h-12 rounded-xl font-bold",
+                    plan.popular ? "bg-primary hover:bg-primary/90" : "border-white/10 hover:bg-white/5"
+                  )}
+                >
+                  {plan.cta}
+                </Button>
+              </a>
+            </div>;
+          })}
         </div>
       </div>
     </section>

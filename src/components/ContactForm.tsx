@@ -41,7 +41,7 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Email</h4>
-                  <p className="text-muted-foreground">contact@trackmaroc.ma</p>
+                  <p className="text-muted-foreground">contact@aboulka.ma</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -50,7 +50,7 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Téléphone</h4>
-                  <p className="text-muted-foreground">+212 5 22 00 00 00</p>
+                  <p className="text-muted-foreground">+212 6 61 72 59 71</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -59,7 +59,7 @@ export const ContactForm = () => {
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Bureau</h4>
-                  <p className="text-muted-foreground">Boulevard Anfa, Casablanca</p>
+                  <p className="text-muted-foreground">BLOC C N°176 1ER ETAGE HAY EL MASSIRA AIT MELLOUL</p>
                 </div>
               </div>
             </div>
@@ -87,7 +87,7 @@ export const ContactForm = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="bg-background border-white/10 h-12 rounded-xl focus:ring-primary"
-                    placeholder="John Doe"
+                    placeholder="Younes Outazgui"
                   />
                 </div>
                 <div>
@@ -98,7 +98,7 @@ export const ContactForm = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="bg-background border-white/10 h-12 rounded-xl focus:ring-primary"
-                    placeholder="john@example.com"
+                    placeholder="Younes@example.com"
                   />
                 </div>
                 <div>

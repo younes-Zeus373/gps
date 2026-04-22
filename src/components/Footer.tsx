@@ -40,7 +40,7 @@ export const Footer = () => {
             <h4 className="text-white font-bold mb-6">Suivez-nous</h4>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all"><Facebook className="w-5 h-5" /></a>
-              <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all"><Instagram className="w-5 h-5" /></a>
+              <a href="https://www.instagram.com/aboulka_gps/" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all"><Instagram className="w-5 h-5" /></a>
               <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all"><Linkedin className="w-5 h-5" /></a>
               <a href="#" className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all"><Twitter className="w-5 h-5" /></a>
             </div>
