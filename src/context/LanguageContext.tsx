@@ -1,8 +1,5 @@
-
-"use client";
-
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations, ContentType } from '../lib/content';
+import { translations, ContentType } from '../app/lib/content';
 
 type Language = 'fr' | 'ar';
 
@@ -16,19 +13,21 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguageState] = useState<Language>('fr');
-
-  useEffect(() => {
-    const saved = localStorage.getItem('trackmaroc_lang') as Language;
-    if (saved && (saved === 'fr' || saved === 'ar')) {
-      setLanguageState(saved);
-    }
-  }, []);
+  const [language, setLanguageState] = useState<Language>(() => {
+    return (localStorage.getItem('Aboulka_lang') as Language) || 'fr';
+  });
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('trackmaroc_lang', lang);
+    localStorage.setItem('Aboulka_lang', lang);
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = lang;
   };
+
+  useEffect(() => {
+    document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.lang = language;
+  }, []);
 
   const isRTL = language === 'ar';
 

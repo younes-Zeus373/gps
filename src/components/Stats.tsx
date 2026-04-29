@@ -1,8 +1,6 @@
 
-"use client";
-
 import React, { useEffect, useState, useRef } from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CountUp = ({ end, suffix = "", duration = 2000 }: { end: number, suffix?: string, duration?: number }) => {
   const [count, setCount] = useState(0);
@@ -48,13 +46,13 @@ export const Stats = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           <div className="text-center">
             <div className="text-3xl md:text-5xl font-bold text-white mb-2">
-              <CountUp end={5000} suffix="+" />
+              <CountUp end={320} suffix="+" />
             </div>
             <div className="text-sm text-muted-foreground uppercase tracking-widest">{content.stats.vehicles}</div>
           </div>
           <div className="text-center">
             <div className="text-3xl md:text-5xl font-bold text-secondary mb-2">
-              <CountUp end={1200} suffix="+" />
+              <CountUp end={85} suffix="+" />
             </div>
             <div className="text-sm text-muted-foreground uppercase tracking-widest">{content.stats.clients}</div>
           </div>

@@ -1,16 +1,17 @@
 
-"use client";
-
-import React from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import React, { useState } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { MapPin, ShieldCheck, Zap } from 'lucide-react';
 import LiveMap from '@/components/LiveMap';
+import DemoModal from '@/components/DemoModal';
 
 export const Hero = () => {
-  const { content } = useLanguage();
+  const { content, language } = useLanguage();
+  const [demoOpen, setDemoOpen] = useState(false);
 
   return (
+    <>
     <section className="relative pt-32 pb-20 overflow-hidden min-h-[90vh] flex items-center">
       {/* Background Decorative Elements */}
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
@@ -33,10 +34,7 @@ export const Hero = () => {
             </p>
             
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <Button size="lg" className="w-full sm:w-auto px-8 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-xl shadow-lg shadow-primary/20">
-                {content.hero.ctaPrimary}
-              </Button>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto px-8 border-white/10 hover:bg-white/5 text-white font-bold h-14 rounded-xl">
+              <Button size="lg" onClick={() => setDemoOpen(true)} className="w-full sm:w-auto px-8 bg-primary hover:bg-primary/90 text-white font-bold h-14 rounded-xl shadow-lg shadow-primary/20">
                 {content.hero.ctaSecondary}
               </Button>
             </div>
@@ -61,5 +59,7 @@ export const Hero = () => {
         </div>
       </div>
     </section>
+    <DemoModal isOpen={demoOpen} onClose={() => setDemoOpen(false)} lang={language} />
+    </>
   );
 };

@@ -1,8 +1,6 @@
 
-"use client";
-
-import React, { useState } from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import { useState } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -15,7 +13,7 @@ export const FAQ = () => {
   };
 
   return (
-    <section className="py-24 bg-background">
+    <section id="faq" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-12 text-center">

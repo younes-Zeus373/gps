@@ -67,10 +67,10 @@ export const translations: Record<'fr' | 'ar', ContentType> = {
   fr: {
     nav: {
       features: "Fonctionnalités",
-      howItWorks: "Comment ça marche",
+      howItWorks: "FAQ",
       pricing: "Tarifs",
       contact: "Contact",
-      cta: "Commencer",
+      cta:"commencer"
     },
     hero: {
       badge: "Leader du Tracking au Maroc",
@@ -89,10 +89,12 @@ export const translations: Record<'fr' | 'ar', ContentType> = {
       title: "Pourquoi nous choisir ?",
       subtitle: "Des outils puissants pour une gestion simplifiée",
       items: [
-        { title: "Suivi en Temps Réel", description: "Localisez vos véhicules avec une précision métrique 24h/24.", icon: "📍" },
-        { title: "Historique de Trajets", description: "Accédez à l'historique complet des déplacements sur 12 mois.", icon: "🕒" },
-        { title: "Alertes Instantanées", description: "Recevez des notifications en cas de vol, excès de vitesse ou sortie de zone.", icon: "🔔" },
-        { title: "Coupure Moteur", description: "Immobilisez votre véhicule à distance en un clic via l'application.", icon: "🛑" },
+        { title: "Suivi en Temps Réel", description: "Localisez vos véhicules avec une précision inférieure à 5 mètres, 24h/24 et 7j/7, via notre application mobile ou plateforme web.", icon: "MapPin" },
+        { title: "Historique des Trajets", description: "Accédez à l'historique complet des déplacements, arrêts et vitesses sur les 12 derniers mois avec export PDF et Excel.", icon: "History" },
+        { title: "Alertes Instantanées", description: "Recevez des notifications SMS ou email en cas d'excès de vitesse, sortie de zone géographique, arrêt prolongé ou tentative de vol.", icon: "Bell" },
+        { title: "Coupure Moteur à Distance", description: "Immobilisez votre véhicule à distance en un seul clic depuis l'application, en cas de vol ou d'utilisation non autorisée.", icon: "ZapOff" },
+        { title: "Surveillance du Carburant", description: "Monitorizez la consommation de carburant en temps réel, détectez les anomalies et réduisez les coûts de votre flotte.", icon: "Fuel" },
+        { title: "Rapports & Statistiques", description: "Générez des rapports détaillés sur les trajets, la consommation, les comportements de conduite et les performances de votre flotte.", icon: "BarChart3" },
       ],
     },
     pricing: {
@@ -203,10 +205,12 @@ export const translations: Record<'fr' | 'ar', ContentType> = {
       title: "لماذا تختارنا؟",
       subtitle: "أدوات قوية لإدارة مبسطة",
       items: [
-        { title: "تتبع مباشر", description: "حدد موقع سياراتك بدقة متناهية على مدار الساعة.", icon: "📍" },
-        { title: "سجل الرحلات", description: "الوصول إلى سجل كامل للتحركات لمدة 12 شهرًا.", icon: "🕒" },
-        { title: "تنبيهات فورية", description: "تلقي إشعارات في حالة السرقة أو تجاوز السرعة.", icon: "🔔" },
-        { title: "قطع المحرك", description: "قم بإيقاف سيارتك عن بعد بضغطة زر عبر التطبيق.", icon: "🛑" },
+        { title: "تتبع مباشر على مدار الساعة", description: "حدد موقع مركباتك بدقة أقل من 5 أمتار، على مدار 24 ساعة و7 أيام في الأسبوع عبر تطبيق الهاتف أو منصة الويب.", icon: "MapPin" },
+        { title: "سجل الرحلات الكامل", description: "اطلع على السجل الكامل للتنقلات والتوقفات والسرعات خلال الـ 12 شهرًا الماضية مع إمكانية التصدير بصيغة PDF أو Excel.", icon: "History" },
+        { title: "تنبيهات فورية", description: "تلقَّ إشعارات عبر SMS أو البريد الإلكتروني عند تجاوز السرعة، الخروج من المنطقة، التوقف المطوّل أو محاولة السرقة.", icon: "Bell" },
+        { title: "قطع المحرك عن بُعد", description: "أوقف مركبتك عن بُعد بنقرة واحدة من التطبيق في حالة السرقة أو الاستخدام غير المصرح به.", icon: "ZapOff" },
+        { title: "مراقبة استهلاك الوقود", description: "راقب استهلاك الوقود في الوقت الفعلي، اكتشف الشذوذات وقلل تكاليف أسطولك بشكل ملحوظ.", icon: "Fuel" },
+        { title: "تقارير وإحصاءات", description: "أنشئ تقارير مفصلة حول الرحلات، الاستهلاك، سلوك السائقين وأداء الأسطول بالكامل.", icon: "BarChart3" },
       ],
     },
     pricing: {

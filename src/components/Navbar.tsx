@@ -1,9 +1,8 @@
 
-"use client";
-
 import React, { useState, useEffect } from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
-import { Menu, X, Globe, MapPin } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
+import { Menu, X, Globe } from 'lucide-react';
+import logoUrl from '@/public/logo.png';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -24,7 +23,7 @@ export const Navbar = () => {
 
   const navLinks = [
     { name: content.nav.features, href: '#features' },
-    { name: content.nav.howItWorks, href: '#how-it-works' },
+    { name: content.nav.howItWorks, href: '#faq' },
     { name: content.nav.pricing, href: '#pricing' },
     { name: content.nav.contact, href: '#contact' },
   ];
@@ -35,13 +34,12 @@ export const Navbar = () => {
       scrolled ? "bg-background/95 backdrop-blur-md border-b py-2" : "bg-transparent py-4"
     )}>
       <div className="container mx-auto px-4 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
-            <MapPin className="w-6 h-6" />
-          </div>
-          <span className="text-xl font-bold tracking-tight text-white hidden sm:block">
-            TrackMaroc <span className="text-secondary">GPS</span>
-          </span>
+        <div className="flex items-center p-0 m-0">
+          <img
+            src={logoUrl}
+            alt="Aboulka GPS"
+            className="h-30 w-48 object-contain block p-0 m-0"
+          />
         </div>
 
         {/* Desktop Nav */}
@@ -58,17 +56,14 @@ export const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-4">
-          <Button 
-            variant="ghost" 
-            size="sm" 
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={toggleLang}
             className="flex items-center gap-2 text-white"
           >
             <Globe className="w-4 h-4" />
             {language === 'fr' ? 'العربية' : 'Français'}
-          </Button>
-          <Button size="sm" className="bg-primary hover:bg-primary/90">
-            {content.nav.cta}
           </Button>
         </div>
 
@@ -107,9 +102,6 @@ export const Navbar = () => {
               {link.name}
             </a>
           ))}
-          <Button className="w-full bg-primary mt-4">
-            {content.nav.cta}
-          </Button>
         </div>
       </div>
     </nav>

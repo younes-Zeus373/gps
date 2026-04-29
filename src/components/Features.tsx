@@ -1,12 +1,20 @@
 
-"use client";
-
 import React, { useEffect, useRef } from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { MapPin, History, Bell, ZapOff, Fuel, BarChart3, LucideIcon } from 'lucide-react';
 
 export const Features = () => {
   const { content } = useLanguage();
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  const iconMap: Record<string, LucideIcon> = {
+    MapPin,
+    History,
+    Bell,
+    ZapOff,
+    Fuel,
+    BarChart3,
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -42,8 +50,11 @@ export const Features = () => {
               className="fade-in-section group p-8 rounded-3xl bg-card border border-white/5 hover:border-primary/50 transition-all duration-300"
               style={{ transitionDelay: `${idx * 150}ms` }}
             >
-              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform">
-                {item.icon}
+              <div className="mb-6 group-hover:scale-110 transition-transform">
+                {(() => {
+                  const Icon = iconMap[item.icon]
+                  return Icon ? <Icon className="w-8 h-8 text-primary" /> : null
+                })()}
               </div>
               <h3 className="text-xl font-bold text-white mb-4">{item.title}</h3>
               <p className="text-muted-foreground leading-relaxed">

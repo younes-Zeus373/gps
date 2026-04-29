@@ -1,4 +1,3 @@
-'use client'
 import { useEffect, useRef } from 'react'
 
 export default function LiveMap() {
@@ -22,8 +21,8 @@ export default function LiveMap() {
 
       // center on Agadir, Morocco
       const map = L.map(mapRef.current!, {
-        center: [30.4278, -9.5981],
-        zoom: 13,
+        center: [30.4270, -9.5820],
+        zoom: 14,
         zoomControl: false,
         attributionControl: false,
         dragging: false,
@@ -31,15 +30,16 @@ export default function LiveMap() {
       })
 
       // dark tile layer from CartoDB
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        maxZoom: 19,
+      L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+        maxZoom: 20,
+        attribution: ''
       }).addTo(map)
 
       // custom blue pulsing marker icon
       const blueIcon = L.divIcon({
         className: '',
         html: `
-          <div style="position:relative;width:20px;height:20px;">
+          <div style="position:relative;width:24px;height:24px;">
             <div style="
               position:absolute;inset:0;
               background:#2563EB;
@@ -48,7 +48,7 @@ export default function LiveMap() {
               z-index:2;
             "></div>
             <div style="
-              position:absolute;inset:-6px;
+              position:absolute;inset:-8px;
               background:rgba(37,99,235,0.3);
               border-radius:50%;
               animation:ping 1.5s ease-out infinite;
@@ -56,8 +56,8 @@ export default function LiveMap() {
             "></div>
           </div>
         `,
-        iconSize: [20, 20],
-        iconAnchor: [10, 10],
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
       })
 
       // inject ping keyframe animation
@@ -75,23 +75,23 @@ export default function LiveMap() {
 
       // route points simulating a vehicle moving through Agadir
       const routePoints: [number, number][] = [
-        [30.4150, -9.6100],
-        [30.4180, -9.6050],
-        [30.4220, -9.6000],
-        [30.4260, -9.5960],
-        [30.4278, -9.5981],
-        [30.4310, -9.5950],
-        [30.4340, -9.5900],
-        [30.4370, -9.5860],
-        [30.4350, -9.5810],
-        [30.4300, -9.5780],
+        [30.4200, -9.5900],
+        [30.4220, -9.5870],
+        [30.4250, -9.5850],
+        [30.4270, -9.5820],
+        [30.4290, -9.5800],
+        [30.4310, -9.5780],
+        [30.4330, -9.5760],
+        [30.4320, -9.5730],
+        [30.4300, -9.5710],
+        [30.4270, -9.5730],
       ]
 
       // draw the route line
       const polyline = L.polyline(routePoints, {
         color: '#2563EB',
-        weight: 3,
-        opacity: 0.8,
+        weight: 4,
+        opacity: 1,
         dashArray: '6, 8',
       }).addTo(map)
 
@@ -103,8 +103,8 @@ export default function LiveMap() {
         iconAnchor: [5, 5],
       })
 
-      L.marker([30.4150, -9.6100], { icon: stopIcon }).addTo(map)
-      L.marker([30.4300, -9.5780], { icon: stopIcon }).addTo(map)
+      L.marker([30.4200, -9.5900], { icon: stopIcon }).addTo(map)
+      L.marker([30.4270, -9.5730], { icon: stopIcon }).addTo(map)
 
       // animated vehicle marker moving along the route
       const vehicleMarker = L.marker(routePoints[0], { icon: blueIcon }).addTo(map)
@@ -126,11 +126,6 @@ export default function LiveMap() {
 
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%', borderRadius: '1rem', overflow: 'hidden' }}>
-      {/* leaflet CSS */}
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      />
       <div ref={mapRef} style={{ width: '100%', height: '100%' }} />
       {/* Live tracking badge */}
       <div style={{

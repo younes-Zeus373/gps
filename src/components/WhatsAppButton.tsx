@@ -1,9 +1,7 @@
 
-"use client";
-
 import React from 'react';
 import { MessageCircle } from 'lucide-react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 export const WhatsAppButton = () => {
   const { isRTL } = useLanguage();

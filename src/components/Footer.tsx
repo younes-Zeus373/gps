@@ -1,8 +1,6 @@
 
-"use client";
-
 import React from 'react';
-import { useLanguage } from '@/app/context/LanguageContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { MapPin, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 
 export const Footer = () => {
@@ -18,7 +16,7 @@ export const Footer = () => {
                 <MapPin className="w-5 h-5" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
-                TrackMaroc <span className="text-secondary">GPS</span>
+                Aboulka <span className="text-secondary">GPS</span>
               </span>
             </div>
             <p className="text-muted-foreground max-w-sm">
